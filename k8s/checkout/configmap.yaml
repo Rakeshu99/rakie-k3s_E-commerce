@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: checkout-config
+  namespace: rakie
+  labels:
+    app: checkout
+data:
+  PORT:          "3001"
+  PRICING_URL:   "http://pricing-svc:3002"
+  INVENTORY_URL: "http://inventory-svc:3003"
+  TIMEOUT_MS:    "5000"
+  DB_HOST:       "postgres-svc"
+  DB_PORT:       "5432"
+  LOG_LEVEL:     "info"

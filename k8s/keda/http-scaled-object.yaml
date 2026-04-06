@@ -1,0 +1,22 @@
+# Used ONLY if KEDA HTTP Add-on is installed
+# Install with:
+#   kubectl apply -f https://github.com/kedacore/http-add-on/releases/download/v0.8.0/keda-add-ons-http-0.8.0.yaml
+apiVersion: http.keda.sh/v1alpha1
+kind: HTTPScaledObject
+metadata:
+  name: checkout-http-so
+  namespace: rakie
+spec:
+  hosts:
+    - checkout-svc
+    - checkout-svc.rakie.svc.cluster.local
+  pathPrefixes:
+    - /
+  scaleTargetRef:
+    deployment: checkout
+    service:    checkout-svc
+    port:       3001
+  replicas:
+    min: 0
+    max: 5
+  scaledownPeriod: 60

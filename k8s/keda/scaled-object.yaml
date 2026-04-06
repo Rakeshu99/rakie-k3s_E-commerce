@@ -1,0 +1,39 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: checkout-scaledobject
+  namespace: rakie
+  labels:
+    app: checkout
+  annotations:
+    scaledobject.keda.sh/transfer-hpa-ownership: "true"
+spec:
+  scaleTargetRef:
+    name: checkout
+  pollingInterval:  10
+  cooldownPeriod:   60
+  minReplicaCount:  0
+  maxReplicaCount:  5
+  advanced:
+    restoreToOriginalReplicaCount: false
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleDown:
+          stabilizationWindowSeconds: 60
+          policies:
+            - type: Pods
+              value: 1
+              periodSeconds: 30
+        scaleUp:
+          stabilizationWindowSeconds: 0
+          policies:
+            - type: Pods
+              value: 1
+              periodSeconds: 10
+  triggers:
+    - type: cron
+      metadata:
+        timezone:        "Europe/Dublin"
+        start:           "0 8 * * 1-5"
+        end:             "0 20 * * 1-5"
+        desiredReplicas: "1"
